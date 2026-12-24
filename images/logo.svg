@@ -31,8 +31,4 @@
   </g>
   <text x="310" y="172" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="112" font-weight="800" letter-spacing="-3" fill="#F8FAFC">NoIndent</text>
   <text x="314" y="238" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="38" font-weight="500" fill="#94A3B8">YAML &#8644; KYAML &#8644; JSON</text>
-  <g transform="translate(940, 56)">
-    <rect width="216" height="54" rx="27" fill="#ffffff" fill-opacity="0.08"/>
-    <text x="108" y="36" text-anchor="middle" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="23" font-weight="600" letter-spacing="0.3" fill="#CBD5E1">VS Code extension</text>
-  </g>
 </svg>
