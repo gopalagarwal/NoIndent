@@ -63,6 +63,15 @@ if (fs.existsSync(skillsDir)) {
   fs.cpSync(skillsDir, path.join(outDir, 'skills'), { recursive: true });
 }
 
+const repository = pkg.repository
+  ? {
+      ...pkg.repository,
+      url: pkg.repository.url.startsWith('git+')
+        ? pkg.repository.url
+        : `git+${pkg.repository.url}`,
+    }
+  : undefined;
+
 const staged = {
   name: 'noindent-cli',
   version: pkg.version,
@@ -92,10 +101,12 @@ const staged = {
   ],
   homepage: pkg.homepage,
   bugs: pkg.bugs,
-  repository: pkg.repository,
+  repository,
   license: pkg.license,
   author: 'NoIndent contributors',
-  bin: { noindent: './lib/cli.js' },
+  // `npx noindent-cli` picks the bin that matches the package name; `noindent`
+  // remains available when installed globally.
+  bin: { noindent: 'lib/cli.js', 'noindent-cli': 'lib/cli.js' },
   files: ['lib', 'README.md', 'LICENSE', 'llms.txt', 'AGENTS.md', 'skills'],
   engines: { node: '>=18' },
   dependencies: {

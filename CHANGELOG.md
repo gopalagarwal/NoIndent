@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.1
+
+- Added a `noindent-cli` bin alias so `npx -y noindent-cli ...` resolves the
+  executable (the `noindent` bin remains available for global installs).
+- Normalized npm package metadata (bin paths, repository URL).
+- Cross-platform unit-test runner so CI works on Node 20.
+
 ## 0.1.0
 
 First public baseline release.
