@@ -1,0 +1,485 @@
+{
+  "name": "noindent",
+  "displayName": "NoIndent (YAML ⇄ KYAML ⇄ JSON)",
+  "description": "Fast, seamless conversion and live syntax diagnostics across YAML, KYAML (Kubernetes' safer flow-style YAML subset), and JSON.",
+  "version": "0.1.0",
+  "publisher": "noindent",
+  "license": "MIT",
+  "icon": "images/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/gopalagarwal/NoIndent.git"
+  },
+  "bugs": {
+    "url": "https://github.com/gopalagarwal/NoIndent/issues"
+  },
+  "homepage": "https://github.com/gopalagarwal/NoIndent#readme",
+  "galleryBanner": {
+    "color": "#0B1120",
+    "theme": "dark"
+  },
+  "engines": {
+    "vscode": "^1.95.0"
+  },
+  "categories": [
+    "Formatters",
+    "Other"
+  ],
+  "keywords": [
+    "yaml",
+    "kyaml",
+    "json",
+    "convert",
+    "converter",
+    "kubernetes",
+    "k8s",
+    "yaml formatter",
+    "yaml beautifier",
+    "json formatter",
+    "json beautifier",
+    "format",
+    "beautify",
+    "prettify",
+    "diagnostics",
+    "linter",
+    "ai",
+    "agent",
+    "mcp",
+    "model context protocol",
+    "opencode",
+    "language model tools",
+    "copilot"
+  ],
+  "main": "./out/extension.js",
+  "bin": {
+    "noindent": "./out/cli.js"
+  },
+  "mcpName": "io.github.gopalagarwal/noindent",
+  "activationEvents": [
+    "onLanguage:yaml",
+    "onLanguage:json",
+    "onLanguage:jsonc",
+    "onLanguage:kyaml",
+    "onCommand:noindent.convertYamlToKyaml",
+    "onCommand:noindent.convertKyamlToYaml",
+    "onCommand:noindent.convertYamlToJson",
+    "onCommand:noindent.convertJsonToYaml",
+    "onCommand:noindent.convertKyamlToJson",
+    "onCommand:noindent.convertJsonToKyaml",
+    "onCommand:noindent.convertFormat",
+    "onCommand:noindent.convertFormatNewEditor",
+    "onCommand:noindent.beautify",
+    "onCommand:noindent.showStatistics",
+    "onCommand:noindent.base64Encode",
+    "onCommand:noindent.base64Decode",
+    "onCommand:noindent.openSample",
+    "onCommand:noindent.convertFolder",
+    "onLanguageModelTool:noindent_convert_formats",
+    "onLanguageModelTool:noindent_beautify_document",
+    "onLanguageModelTool:noindent_diagnose_document",
+    "onLanguageModelTool:noindent_get_document_stats"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "kyaml",
+        "aliases": [
+          "KYAML",
+          "kyaml"
+        ],
+        "extensions": [
+          ".kyaml",
+          ".kyml"
+        ],
+        "configuration": "./languages/kyaml-language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "kyaml",
+        "scopeName": "source.kyaml",
+        "path": "./syntaxes/kyaml.tmLanguage.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "noindent.convertYamlToKyaml",
+        "title": "NoIndent: Convert YAML to KYAML"
+      },
+      {
+        "command": "noindent.convertKyamlToYaml",
+        "title": "NoIndent: Convert KYAML to YAML"
+      },
+      {
+        "command": "noindent.convertYamlToJson",
+        "title": "NoIndent: Convert YAML to JSON"
+      },
+      {
+        "command": "noindent.convertJsonToYaml",
+        "title": "NoIndent: Convert JSON to YAML"
+      },
+      {
+        "command": "noindent.convertKyamlToJson",
+        "title": "NoIndent: Convert KYAML to JSON"
+      },
+      {
+        "command": "noindent.convertJsonToKyaml",
+        "title": "NoIndent: Convert JSON to KYAML"
+      },
+      {
+        "command": "noindent.convertFormat",
+        "title": "NoIndent: Convert Format..."
+      },
+      {
+        "command": "noindent.convertFormatNewEditor",
+        "title": "NoIndent: Convert Format... (New Editor)"
+      },
+      {
+        "command": "noindent.beautify",
+        "title": "NoIndent: Beautify Document"
+      },
+      {
+        "command": "noindent.showStatistics",
+        "title": "NoIndent: Show Document Statistics"
+      },
+      {
+        "command": "noindent.base64Encode",
+        "title": "NoIndent: Encode Selection as Base64"
+      },
+      {
+        "command": "noindent.base64Decode",
+        "title": "NoIndent: Decode Selection from Base64"
+      },
+      {
+        "command": "noindent.openSample",
+        "title": "NoIndent: Open Sample Document"
+      },
+      {
+        "command": "noindent.convertFolder",
+        "title": "NoIndent: Convert All Files in Folder..."
+      }
+    ],
+    "submenus": [
+      {
+        "id": "noindent.editorContext",
+        "label": "NoIndent"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "noindent.convertFormat",
+          "group": "1_modification"
+        },
+        {
+          "command": "noindent.convertFormatNewEditor",
+          "group": "1_modification"
+        },
+        {
+          "command": "noindent.beautify",
+          "group": "1_modification"
+        },
+        {
+          "submenu": "noindent.editorContext",
+          "group": "1_modification"
+        }
+      ],
+      "noindent.editorContext": [
+        {
+          "command": "noindent.convertYamlToKyaml",
+          "group": "1_convert"
+        },
+        {
+          "command": "noindent.convertKyamlToYaml",
+          "group": "1_convert"
+        },
+        {
+          "command": "noindent.convertYamlToJson",
+          "group": "1_convert"
+        },
+        {
+          "command": "noindent.convertJsonToYaml",
+          "group": "1_convert"
+        },
+        {
+          "command": "noindent.convertKyamlToJson",
+          "group": "1_convert"
+        },
+        {
+          "command": "noindent.convertJsonToKyaml",
+          "group": "1_convert"
+        },
+        {
+          "command": "noindent.beautify",
+          "group": "1_convert"
+        },
+        {
+          "command": "noindent.showStatistics",
+          "group": "2_tools"
+        },
+        {
+          "command": "noindent.base64Encode",
+          "group": "2_tools"
+        },
+        {
+          "command": "noindent.base64Decode",
+          "group": "2_tools"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "noindent.convertFormat",
+        "key": "ctrl+alt+y",
+        "mac": "cmd+alt+y",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "noindent.convertFormatNewEditor",
+        "key": "ctrl+alt+shift+y",
+        "mac": "cmd+alt+shift+y",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "noindent.beautify",
+        "key": "ctrl+alt+b",
+        "mac": "cmd+alt+b",
+        "when": "editorTextFocus"
+      }
+    ],
+    "configuration": {
+      "title": "NoIndent",
+      "properties": {
+        "noindent.openInNewTab": {
+          "type": "boolean",
+          "default": false,
+          "description": "Open conversion results in a new editor tab instead of replacing the selection or document. Recommended when converting lossy formats (anything through JSON) so the original is preserved."
+        },
+        "noindent.enableDiagnostics": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable live syntax diagnostics and KYAML lint warnings for YAML, KYAML, and JSON files."
+        },
+        "noindent.indent": {
+          "type": "number",
+          "default": 2,
+          "minimum": 1,
+          "maximum": 8,
+          "description": "Number of spaces per indentation level for pretty output (KYAML, YAML, and JSON)."
+        },
+        "noindent.compact": {
+          "type": "boolean",
+          "default": false,
+          "description": "Emit compact single-line output instead of the pretty multi-line layout (applies to KYAML, YAML flow style, and JSON)."
+        }
+      }
+    },
+    "languageModelTools": [
+      {
+        "name": "noindent_convert_formats",
+        "displayName": "NoIndent: Convert YAML/KYAML/JSON",
+        "toolReferenceName": "noindentConvert",
+        "userDescription": "Convert YAML, KYAML, or JSON to another format.",
+        "modelDescription": "Convert YAML, KYAML, or JSON text (or an absolute file path) between formats with NoIndent. Use this whenever a task needs YAML/KYAML/JSON conversion instead of an ad-hoc script. YAML<->KYAML preserves comments, anchors/aliases, tags, and multi-document (---) streams. Output is pretty-printed by default; pass compact=true for a single line, indent to change indentation. WARNING: conversions to JSON are lossy (comments, tags, anchors/aliases, and multi-document structure are dropped); do not overwrite comment-rich YAML with JSON unless lossiness is acceptable. Provide either text or path; from is inferred from the path extension or content when omitted.",
+        "icon": "$(json)",
+        "tags": [
+          "yaml",
+          "kyaml",
+          "json",
+          "convert",
+          "format",
+          "noindent"
+        ],
+        "canBeReferencedInPrompt": true,
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "text": {
+              "type": "string",
+              "description": "The document text to convert. Omit when using path."
+            },
+            "path": {
+              "type": "string",
+              "description": "Absolute path to a YAML/KYAML/JSON file to convert. Omit when using text."
+            },
+            "from": {
+              "type": "string",
+              "enum": [
+                "yaml",
+                "kyaml",
+                "json"
+              ],
+              "description": "Source format. Optional: inferred from path or content."
+            },
+            "to": {
+              "type": "string",
+              "enum": [
+                "yaml",
+                "kyaml",
+                "json"
+              ],
+              "description": "Target format (required)."
+            },
+            "indent": {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 8,
+              "description": "Spaces per indentation level (default 2)."
+            },
+            "compact": {
+              "type": "boolean",
+              "description": "Emit compact single-line output."
+            }
+          },
+          "required": [
+            "to"
+          ]
+        }
+      },
+      {
+        "name": "noindent_beautify_document",
+        "displayName": "NoIndent: Beautify YAML/KYAML/JSON",
+        "toolReferenceName": "noindentBeautify",
+        "userDescription": "Beautify a YAML, KYAML, or JSON document.",
+        "modelDescription": "Format/beautify an existing YAML, KYAML, or JSON document (or an absolute file path) without changing its format. Use when the user asks to beautify, pretty-print, or format YAML/KYAML/JSON. YAML becomes canonical block style with comments preserved; KYAML becomes pretty flow style ({} / [], double-quoted string values); JSON becomes indented strict JSON. Loose JSON is repaired: trailing commas and JSONC comments are accepted. Comments are dropped when loose JSON is re-serialized as strict JSON; pass preserveJsonComments=true to keep JSONC comments (or when formatting a .jsonc path). format is inferred from the path extension or content when omitted.",
+        "icon": "$(json)",
+        "tags": [
+          "yaml",
+          "kyaml",
+          "json",
+          "beautify",
+          "format",
+          "noindent"
+        ],
+        "canBeReferencedInPrompt": true,
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "text": {
+              "type": "string",
+              "description": "The document text to beautify. Omit when using path."
+            },
+            "path": {
+              "type": "string",
+              "description": "Absolute path to a YAML/KYAML/JSON file to beautify. Omit when using text."
+            },
+            "format": {
+              "type": "string",
+              "enum": [
+                "yaml",
+                "kyaml",
+                "json"
+              ],
+              "description": "Document format. Optional: inferred from path or content."
+            },
+            "indent": {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 8,
+              "description": "Spaces per indentation level (default 2)."
+            },
+            "preserveJsonComments": {
+              "type": "boolean",
+              "description": "For JSON: preserve // and /* */ comments by formatting with jsonc-parser."
+            }
+          }
+        }
+      },
+      {
+        "name": "noindent_diagnose_document",
+        "displayName": "NoIndent: Diagnose YAML/KYAML/JSON",
+        "toolReferenceName": "noindentDiagnose",
+        "userDescription": "Validate a YAML, KYAML, or JSON document.",
+        "modelDescription": "Return syntax errors and lint warnings for YAML, KYAML, or JSON as a JSON array of {message, severity, startOffset, endOffset, line, character, code}. Use before and after edits to validate documents. line and character are 0-based. Warnings include ambiguous YAML 1.1 plain scalars (yes/no/on/off).",
+        "icon": "$(json)",
+        "tags": [
+          "yaml",
+          "kyaml",
+          "json",
+          "diagnose",
+          "validate",
+          "lint",
+          "noindent"
+        ],
+        "canBeReferencedInPrompt": true,
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "text": {
+              "type": "string",
+              "description": "The document text to diagnose. Omit when using path."
+            },
+            "path": {
+              "type": "string",
+              "description": "Absolute path to a YAML/KYAML/JSON file to diagnose. Omit when using text."
+            },
+            "format": {
+              "type": "string",
+              "enum": [
+                "yaml",
+                "kyaml",
+                "json"
+              ],
+              "description": "Document format. Optional: inferred from path or content."
+            }
+          }
+        }
+      },
+      {
+        "name": "noindent_get_document_stats",
+        "displayName": "NoIndent: Document Statistics",
+        "toolReferenceName": "noindentStats",
+        "userDescription": "Get statistics for a YAML, KYAML, or JSON document.",
+        "modelDescription": "Return statistics for a YAML, KYAML or JSON document as JSON: documents, lines, characters, keys, objects, arrays, strings, numbers, booleans, nulls, maxDepth and commentLines. Useful for quickly summarizing large configuration files.",
+        "icon": "$(json)",
+        "tags": [
+          "yaml",
+          "kyaml",
+          "json",
+          "stats",
+          "statistics",
+          "noindent"
+        ],
+        "canBeReferencedInPrompt": true,
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "text": {
+              "type": "string",
+              "description": "The document text to analyze. Omit when using path."
+            },
+            "path": {
+              "type": "string",
+              "description": "Absolute path to a YAML/KYAML/JSON file to analyze. Omit when using text."
+            }
+          }
+        }
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "prepare": "npm run compile",
+    "test": "npm run compile && node --test \"out/test/unit/*.test.js\"",
+    "test:integration": "npm run compile && node ./out/test/runTest.js",
+    "package": "vsce package",
+    "publish": "vsce publish",
+    "build:npm": "npm run compile && node scripts/build-npm-cli.cjs",
+    "publish:npm": "npm run build:npm && npm publish ./npm-package --access public"
+  },
+  "dependencies": {
+    "jsonc-parser": "^3.3.1",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.95.0",
+    "@vscode/test-electron": "^2.4.0",
+    "@vscode/vsce": "^4.1.1",
+    "mocha": "^10.8.2",
+    "typescript": "^5.5.0"
+  }
+}

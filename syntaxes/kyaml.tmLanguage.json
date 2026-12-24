@@ -1,0 +1,10 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "KYAML",
+  "scopeName": "source.kyaml",
+  "patterns": [
+    {
+      "include": "source.yaml"
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+[
+  {
+    "apiVersion": "apps/v1",
+    "kind": "Deployment",
+    "metadata": {
+      "name": "demo-web",
+      "labels": {
+        "app": "demo-web",
+        "env": "production"
+      }
+    },
+    "spec": {
+      "replicas": 3,
+      "selector": {
+        "matchLabels": {
+          "app": "demo-web"
+        }
+      },
+      "template": {
+        "metadata": {
+          "labels": {
+            "app": "demo-web"
+          }
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "web",
+              "image": "nginx:1.25",
+              "ports": [
+                {
+                  "containerPort": 80
+                }
+              ],
+              "env": [
+                {
+                  "name": "LOG_LEVEL",
+                  "value": "info"
+                }
+              ],
+              "readinessProbe": {
+                "httpGet": {
+                  "path": "/healthz",
+                  "port": 80
+                }
+              },
+              "resources": {
+                "requests": {
+                  "cpu": "100m",
+                  "memory": "64Mi"
+                },
+                "limits": {
+                  "cpu": "500m",
+                  "memory": "128Mi"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "apiVersion": "v1",
+    "kind": "Service",
+    "metadata": {
+      "name": "demo-web"
+    },
+    "spec": {
+      "selector": {
+        "app": "demo-web"
+      },
+      "ports": [
+        {
+          "port": 80,
+          "targetPort": 80
+        }
+      ]
+    }
+  }
+]

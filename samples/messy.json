@@ -1,0 +1,1 @@
+{"name":"demo-app","enabled":true,"retries":3,"endpoints":["https://api.example.com","https://cdn.example.com"],"labels":{"app":"demo","env":"dev"},"nested":{"a":[1,2,3],"b":{"c":"d"}}}

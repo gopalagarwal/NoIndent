@@ -1,0 +1,14 @@
+.vscode/**
+.vscode-test/**
+.github/**
+.venv/**
+src/**
+out/test/**
+**/*.map
+**/*.ts
+.gitignore
+tsconfig.json
+**/tsconfig.json
+node_modules/**
+!node_modules/yaml/**
+!node_modules/jsonc-parser/**

@@ -1,0 +1,12 @@
+// Sample JSONC for trying "NoIndent: Beautify Document".
+// NoIndent formats jsonc files with jsonc-parser and keeps these comments.
+{
+  "name": "demo-app",
+  /* trailing commas are allowed in JSONC */
+  "features": [
+    "yaml",
+    "kyaml",
+    "json",
+  ],
+  "retries": 3
+}

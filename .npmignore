@@ -1,0 +1,17 @@
+# npm tarball for the `noindent` package (useful for `npx github:gopalagarwal/NoIndent`):
+# ship the compiled entry points but no development sources/tests.
+src/
+out/test/
+**/*.map
+**/*.ts
+.vscode/
+.vscode-test/
+.venv/
+.github/
+scripts/
+npm-package/
+*.vsix
+tsconfig.json
+.gitignore
+.vscodeignore
+.gitattributes

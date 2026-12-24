@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NoIndent — YAML ⇄ KYAML ⇄ JSON converter, beautifier &amp; MCP server for AI agents</title>
+  <meta name="description" content="NoIndent converts, beautifies, validates and analyzes YAML, KYAML and JSON offline. Use it from VS Code, a zero-install CLI (npx noindent-cli), an MCP server, or VS Code language-model tools." />
+  <meta name="keywords" content="YAML formatter, JSON beautifier, YAML to JSON, JSON to YAML, KYAML, Kubernetes YAML, YAML linter, MCP server, AI agents, VS Code extension, noindent-cli" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="NoIndent — YAML ⇄ KYAML ⇄ JSON for humans and AI agents" />
+  <meta property="og:description" content="Offline YAML/KYAML/JSON conversion, beautify, diagnostics and statistics. Zero-install CLI, MCP server, VS Code extension." />
+  <meta property="og:image" content="images/logo.png" />
+  <link rel="icon" href="images/icon.png" />
+  <link rel="alternate" type="text/plain" title="llms.txt" href="llms.txt" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "NoIndent",
+    "alternateName": "NoIndent (YAML ⇄ KYAML ⇄ JSON)",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Windows, macOS, Linux",
+    "description": "Offline YAML, KYAML and JSON conversion, beautification, syntax diagnostics and statistics: VS Code extension, CLI, MCP server and agent skill.",
+    "keywords": "YAML formatter, JSON beautifier, KYAML, YAML to JSON, JSON to YAML, MCP server, AI agents",
+    "url": "https://gopalagarwal.github.io/NoIndent/",
+    "sameAs": ["https://github.com/gopalagarwal/NoIndent", "https://www.npmjs.com/package/noindent-cli"],
+    "softwareRequirements": "Node.js 18+ for the CLI/MCP server; VS Code 1.95+ for the extension",
+    "license": "https://github.com/gopalagarwal/NoIndent/blob/main/LICENSE"
+  }
+  </script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #05070d;
+      --panel: #0d1424;
+      --border: #1e293b;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #fde047;
+      --link: #93c5fd;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(1200px 600px at 15% -10%, #172554 0%, var(--bg) 60%);
+      color: var(--text);
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+    }
+    main { max-width: 920px; margin: 0 auto; padding: 48px 24px 80px; }
+    .logo { width: 100%; max-width: 640px; height: auto; display: block; border-radius: 16px; }
+    h1 { font-size: clamp(1.6rem, 4vw, 2.4rem); line-height: 1.2; margin: 32px 0 12px; letter-spacing: -0.02em; }
+    h2 { font-size: 1.3rem; margin: 44px 0 12px; }
+    p { color: var(--muted); }
+    .lede { font-size: 1.1rem; }
+    .pill { display: inline-block; border: 1px solid var(--border); background: var(--panel); color: var(--accent);
+            border-radius: 999px; padding: 4px 14px; font-size: 0.85rem; }
+    code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    pre { background: #0b1120; border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; overflow-x: auto;
+          font-size: 0.9rem; line-height: 1.55; }
+    code { font-size: 0.9em; }
+    p code, li code { background: #0b1120; border: 1px solid var(--border); border-radius: 6px; padding: 1px 6px; }
+    a { color: var(--link); }
+    ul { padding-left: 1.2rem; color: var(--muted); }
+    li { margin: 8px 0; }
+    li strong { color: var(--text); }
+    .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 40px; }
+    .links a { border: 1px solid var(--border); background: var(--panel); border-radius: 10px; padding: 8px 14px;
+               text-decoration: none; }
+    footer { margin-top: 48px; color: var(--muted); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <img class="logo" src="images/logo.png" alt="NoIndent — YAML ⇄ KYAML ⇄ JSON" />
+    <h1>Convert, beautify &amp; validate YAML, KYAML and JSON — offline.</h1>
+    <p class="lede">NoIndent is a VS Code extension, a zero-install CLI, and an MCP server that converts,
+    beautifies, validates and analyses YAML, KYAML (Kubernetes flow-style YAML) and JSON. Nothing leaves your machine.</p>
+    <p class="pill">For humans and any AI coding agent — no install required</p>
+
+    <section>
+      <h2>Use it in one command</h2>
+      <pre><code>npx -y noindent-cli convert --to kyaml config.yaml
+npx -y noindent-cli beautify config.json
+npx -y noindent-cli diagnose config.yaml
+npx -y noindent-cli stats config.yaml
+npx -y noindent-cli ai --json      # machine-readable capability manifest</code></pre>
+      <p>Works from OpenCode, Claude Code, Codex, Cursor, Windsurf, Aider, Gemini CLI, Copilot CLI —
+      any agent that can run a shell command. No extension install, no MCP configuration needed to start.</p>
+    </section>
+
+    <section>
+      <h2>For AI agents</h2>
+      <ul>
+        <li><strong>MCP server:</strong> <code>npx -y noindent-cli mcp</code> exposes
+          <code>convert_formats</code>, <code>beautify_document</code>, <code>diagnose_document</code> and
+          <code>get_document_stats</code> over stdio.</li>
+        <li><strong>VS Code Language Model Tools:</strong> installing the extension registers
+          <code>noindent_convert_formats</code>, <code>noindent_beautify_document</code>,
+          <code>noindent_diagnose_document</code> and <code>noindent_get_document_stats</code>.</li>
+        <li><strong>Agent rules &amp; skills:</strong> <a href="https://github.com/gopalagarwal/NoIndent/blob/main/AGENTS.md">AGENTS.md</a>,
+          <a href="https://github.com/gopalagarwal/NoIndent/blob/main/skills/noindent/SKILL.md">skills/noindent/SKILL.md</a>,
+          and <a href="llms.txt">llms.txt</a>.</li>
+      </ul>
+      <pre><code>{"mcp":{"servers":{"noindent":{"type":"local","command":["npx","-y","noindent-cli","mcp"]}}}}</code></pre>
+    </section>
+
+    <section>
+      <h2>What it does</h2>
+      <ul>
+        <li><strong>Convert</strong> all six ways: YAML ⇄ KYAML, YAML ⇄ JSON, KYAML ⇄ JSON — selection or whole document, multi-document <code>---</code> streams supported.</li>
+        <li><strong>Beautify</strong> YAML, KYAML, JSON and JSONC; loose JSON (trailing commas, comments, JSON-like YAML) is repaired.</li>
+        <li><strong>Diagnose</strong> syntax errors with accurate ranges and lint ambiguous YAML 1.1 scalars (<code>yes</code>, <code>no</code>, <code>on</code>, <code>off</code>) with quick fixes.</li>
+        <li><strong>Analyze</strong> keys, objects, arrays, scalar types, depth, lines and comments.</li>
+        <li>YAML ⇄ KYAML preserves comments, anchors/aliases, tags, and multi-document structure. JSON conversions are lossy — and NoIndent tells you.</li>
+      </ul>
+    </section>
+
+    <div class="links">
+      <a href="https://github.com/gopalagarwal/NoIndent">GitHub</a>
+      <a href="https://www.npmjs.com/package/noindent-cli">npm · noindent-cli</a>
+      <a href="llms.txt">llms.txt</a>
+      <a href="https://github.com/gopalagarwal/NoIndent#readme">Full README</a>
+    </div>
+
+    <footer>MIT licensed · NoIndent · YAML ⇄ KYAML ⇄ JSON</footer>
+  </main>
+</body>
+</html>

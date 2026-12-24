@@ -1,0 +1,62 @@
+# NoIndent
+
+> YAML ⇄ KYAML ⇄ JSON conversion, beautify, diagnostics, and statistics — a VS Code extension,
+> an offline CLI, and an MCP server. No account, no network; no data leaves the machine.
+
+## Fastest way to use it (no install)
+
+```bash
+npx -y noindent-cli convert --to kyaml config.yaml
+npx -y noindent-cli beautify config.json
+npx -y noindent-cli diagnose config.yaml
+npx -y noindent-cli stats config.yaml
+npx -y noindent-cli ai --json        # machine-readable capability manifest
+```
+
+`npx -y noindent-cli mcp` starts a stdio MCP server (server name `noindent`).
+MCP tools: `convert_formats`, `beautify_document`, `diagnose_document`, `get_document_stats`.
+
+## Interfaces
+
+- **CLI / npx**: `noindent-cli` npm package; binary `noindent`. Commands: `convert`, `beautify`,
+  `diagnose`, `stats`, `mcp`, `ai`. Reads stdin when no file is given.
+- **MCP server**: `npx -y noindent-cli mcp` (tools as above) — works with OpenCode, Claude Code,
+  Cursor, VS Code, Cline, and any MCP client. Registry entry: `server.json`
+  (`io.github.gopalagarwal/noindent`).
+- **VS Code extension** (`noindent.noindent`): Command Palette commands, editor context menu,
+  keyboard shortcuts, quick fixes, document outline, diagnostics, and VS Code Language Model Tools:
+  `noindent_convert_formats`, `noindent_beautify_document`, `noindent_diagnose_document`,
+  `noindent_get_document_stats` (VS Code 1.95+).
+- **Agent Skill**: `skills/noindent/SKILL.md` (Agent Skills format).
+
+## Commands (VS Code)
+
+- `noindent.convertFormat` — Convert Format... (QuickPick)
+- `noindent.convertFormatNewEditor` — Convert Format... (New Editor)
+- `noindent.beautify` — Beautify Document
+- `noindent.convertYamlToKyaml`, `noindent.convertKyamlToYaml`, `noindent.convertYamlToJson`,
+  `noindent.convertJsonToYaml`, `noindent.convertKyamlToJson`, `noindent.convertJsonToKyaml`
+- `noindent.showStatistics`, `noindent.base64Encode`, `noindent.base64Decode`,
+  `noindent.openSample`, `noindent.convertFolder`
+
+## Behaviour
+
+- YAML and KYAML conversions preserve comments, anchors/aliases, explicit tags, and `---` multi-document
+  streams. JSON conversions are lossy (comments, tags, anchors/aliases, multi-document structure dropped).
+- KYAML = flow `{}` / `[]`, double-quoted string values, pretty JSON-like multi-line layout
+  (or compact single line with `noindent.compact` / `compact: true`).
+- Beautify repairs loose JSON: trailing commas, JSONC comments, and JSON-like YAML input.
+- Diagnostics: syntax errors with ranges + ambiguous YAML 1.1 scalars (`yes`, `no`, `on`, `off`, ...).
+- Settings: `noindent.indent` (default 2, range 1-8), `noindent.compact` (default false),
+  `noindent.openInNewTab`, `noindent.enableDiagnostics`.
+- Keyboard shortcuts: `Ctrl/Cmd+Alt+Y` Convert Format..., `Ctrl/Cmd+Alt+Shift+Y` New Editor,
+  `Ctrl/Cmd+Alt+B` Beautify.
+
+## Docs
+
+- [README](README.md)
+- [AGENTS.md](AGENTS.md)
+- [Agent Skill](skills/noindent/SKILL.md)
+- [Changelog](CHANGELOG.md)
+- [samples](samples/README.md)
+- Website: https://gopalagarwal.github.io/NoIndent/

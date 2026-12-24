@@ -1,0 +1,23 @@
+# Dependencies & build output
+node_modules/
+out/
+coverage/
+*.tsbuildinfo
+*.tgz
+
+# Generated packages & release artifacts
+npm-package/
+*.vsix
+
+# Local test / tooling artifacts
+.vscode-test/
+.venv/
+.idea/
+*.log
+
+# Local environment
+.env
+.env.local
+
+# OS
+.DS_Store
