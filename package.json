@@ -2,7 +2,7 @@
   "name": "noindent",
   "displayName": "NoIndent (YAML ⇄ KYAML ⇄ JSON)",
   "description": "Fast, seamless conversion and live syntax diagnostics across YAML, KYAML (Kubernetes' safer flow-style YAML subset), and JSON.",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "publisher": "noindent",
   "license": "MIT",
   "icon": "images/icon.png",
