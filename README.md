@@ -65,6 +65,7 @@ Open a `.yaml`, `.yml`, `.kyaml`, `.kyml`, `.json`, or `.jsonc` file and run **N
 - **Convert Format... (New Editor)** always writes the result to a new tab, so lossy conversions (anything through JSON) never overwrite the original.
 - The `noindent.openInNewTab` setting makes that the default for the normal commands.
 - **NoIndent: Open Sample Document** opens a ready-made example.
+- After an in-place whole-document conversion the editor's **language mode switches to the target format**. If the file name still has the old extension, NoIndent offers **Save As** so the extension matches the content.
 
 ### Keyboard shortcuts
 

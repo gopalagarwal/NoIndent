@@ -6,6 +6,9 @@
   executable (the `noindent` bin remains available for global installs).
 - Normalized npm package metadata (bin paths, repository URL).
 - Cross-platform unit-test runner so CI works on Node 20.
+- Whole-document in-place conversions now switch the editor language mode to
+  the target format (offering **Save As** when the file extension is stale),
+  so JSON diagnostics no longer flag freshly converted YAML.
 
 ## 0.1.0
 

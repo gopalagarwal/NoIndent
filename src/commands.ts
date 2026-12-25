@@ -10,6 +10,7 @@
  *     and, for in-place edits, a warning notification.
  */
 
+import * as path from 'node:path';
 import * as vscode from 'vscode';
 import { getConvertOptions, openInNewTabSetting } from './config';
 import { beautify } from './convert/beautify';
@@ -79,16 +80,19 @@ async function runConversion(
 
   const document = editor.document;
   const selection = editor.selection;
+  const documentText = document.getText();
   const useSelection = !selection.isEmpty;
-  const source = useSelection
-    ? document.getText(selection)
-    : document.getText();
+  const source = useSelection ? document.getText(selection) : documentText;
   const replaceRange = useSelection
     ? selection
     : new vscode.Range(
         document.positionAt(0),
-        document.positionAt(document.getText().length),
+        document.positionAt(documentText.length),
       );
+  const replacesWholeDocument =
+    !useSelection ||
+    (document.offsetAt(selection.start) === 0 &&
+      document.offsetAt(selection.end) === documentText.length);
 
   const result = convert(source, from, to, getConvertOptions());
 
@@ -120,6 +124,9 @@ async function runConversion(
     if (!applied) {
       vscode.window.showErrorMessage('NoIndent: failed to apply the conversion edit.');
       return;
+    }
+    if (replacesWholeDocument) {
+      await syncLanguageMode(document, to);
     }
   }
 
@@ -198,6 +205,47 @@ async function beautifyActiveDocument(): Promise<void> {
     `NoIndent: beautified ${FORMAT_LABELS[format]}${suffix}`,
     5000,
   );
+}
+
+const TARGET_EXTENSIONS: Record<Format, readonly string[]> = {
+  yaml: ['.yaml', '.yml'],
+  kyaml: ['.kyaml', '.kyml'],
+  json: ['.json', '.jsonc'],
+};
+
+/**
+ * After an in-place whole-document conversion the document still has its old
+ * file extension, so VS Code (and our diagnostics) would keep parsing it in
+ * the old language. Switch the language mode to the target format, and offer
+ * Save As when the file's extension no longer matches its content.
+ */
+async function syncLanguageMode(
+  document: vscode.TextDocument,
+  to: Format,
+): Promise<void> {
+  if (document.languageId === LANGUAGE_IDS[to]) {
+    return;
+  }
+  await vscode.languages.setTextDocumentLanguage(document, LANGUAGE_IDS[to]);
+
+  if (document.uri.scheme !== 'file') {
+    return;
+  }
+  const filePath = document.uri.fsPath;
+  if (TARGET_EXTENSIONS[to].some((ext) => filePath.toLowerCase().endsWith(ext))) {
+    return;
+  }
+  void vscode.window
+    .showInformationMessage(
+      `NoIndent: converted to ${FORMAT_LABELS[to]} and switched the editor language. ` +
+        `The file name still ends in "${path.extname(filePath)}" — use Save As to change the extension.`,
+      'Save As…',
+    )
+    .then((choice) => {
+      if (choice === 'Save As…') {
+        void vscode.commands.executeCommand('workbench.action.files.saveAs');
+      }
+    });
 }
 
 async function pickAndConvert(forceNewEditor: boolean): Promise<void> {
