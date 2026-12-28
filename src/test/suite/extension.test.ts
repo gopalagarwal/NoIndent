@@ -10,9 +10,9 @@ import * as vscode from 'vscode';
 suite('NoIndent extension', () => {
   async function getExtension(): Promise<vscode.Extension<unknown>> {
     const extension =
-      vscode.extensions.getExtension('noindent.noindent') ??
+      vscode.extensions.getExtension('noindent.noindent-extension') ??
       vscode.extensions.all.find((candidate) =>
-        candidate.id.endsWith('.noindent'),
+        candidate.id.endsWith('.noindent-extension'),
       );
     assert.ok(extension, 'NoIndent extension not found');
     return extension!;

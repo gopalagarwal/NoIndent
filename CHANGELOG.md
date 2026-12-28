@@ -5,6 +5,9 @@
 - Whole-document in-place conversions now switch the editor language mode to
   the target format (offering **Save As** when the file extension is stale),
   so JSON diagnostics no longer flag freshly converted YAML.
+- Renamed the VS Code extension ID to `noindent.noindent-extension` (display
+  name "NoIndent Extension (YAML ⇄ KYAML ⇄ JSON)") after the original
+  Marketplace name became permanently reserved.
 
 ## 0.1.1
 

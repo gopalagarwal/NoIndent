@@ -23,7 +23,7 @@ MCP tools: `convert_formats`, `beautify_document`, `diagnose_document`, `get_doc
 - **MCP server**: `npx -y noindent-cli mcp` (tools as above) — works with OpenCode, Claude Code,
   Cursor, VS Code, Cline, and any MCP client. Registry entry: `server.json`
   (`io.github.gopalagarwal/noindent`).
-- **VS Code extension** (`noindent.noindent`): Command Palette commands, editor context menu,
+- **VS Code extension** (`noindent.noindent-extension`): Command Palette commands, editor context menu,
   keyboard shortcuts, quick fixes, document outline, diagnostics, and VS Code Language Model Tools:
   `noindent_convert_formats`, `noindent_beautify_document`, `noindent_diagnose_document`,
   `noindent_get_document_stats` (VS Code 1.95+).

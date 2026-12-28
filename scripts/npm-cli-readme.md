@@ -71,7 +71,7 @@ VS Code (`.vscode/mcp.json`):
 - Run `diagnose` before and after edits. `beautify` repairs loose JSON.
 - `convert --to json` is lossy — prefer YAML ⇄ KYAML when comments matter.
 
-Also available as a VS Code extension (**NoIndent (YAML ⇄ KYAML ⇄ JSON)**) with editor commands, diagnostics, outline, and language-model tools.
+Also available as a VS Code–compatible editor extension (**NoIndent Extension (YAML ⇄ KYAML ⇄ JSON)**) with editor commands, diagnostics, outline, and language-model tools.
 
 - Repository: <https://github.com/gopalagarwal/NoIndent>
 - License: MIT

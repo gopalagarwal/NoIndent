@@ -51,10 +51,11 @@ code --install-extension noindent-*.vsix
 
 Or open the folder in VS Code and press **F5** to launch an Extension Development Host.
 
-Once published, it can be installed with:
+Once published, it can be installed from the Marketplace or Open VSX:
 
 ```bash
-code --install-extension noindent.noindent
+code --install-extension noindent.noindent-extension
+codium --install-extension noindent.noindent-extension   # or any VS Code-compatible editor
 ```
 
 ## Usage
