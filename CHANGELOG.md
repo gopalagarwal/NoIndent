@@ -8,6 +8,8 @@
 - Renamed the VS Code extension ID to `noindent.noindent-extension` (display
   name "NoIndent Extension (YAML ⇄ KYAML ⇄ JSON)") after the original
   Marketplace name became permanently reserved.
+- GitHub Actions is CI-only now: tests + VSIX artifact; all publishing is done
+  manually.
 
 ## 0.1.1
 

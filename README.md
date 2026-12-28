@@ -211,22 +211,40 @@ npm run package   # build the VSIX (not committed)
 
 Press **F5** to run the extension in a development host.
 
-### Releasing
+### Releasing (manual)
 
-1. Set `publisher` in `package.json` to your Visual Studio Marketplace publisher ID.
-2. Create a personal access token with **Marketplace → Manage** scope and run `npx vsce login <publisher>`.
-3. Bump the version and publish: `npm run publish`.
-
-Pushing a `v*` tag also runs `.github/workflows/release.yml`, which tests, packages, and publishes with the `VSCE_PAT` repository secret.
-
-Zero-install CLI + MCP server (npm):
+The GitHub Actions pipeline is **CI-only**: it tests, packages a VSIX artifact, and deploys the docs. Nothing is published automatically. Publish manually:
 
 ```bash
+# 1. Verify + build
+npm ci
+npm test
+npm run package
+
+# 2. VS Code Marketplace
+npx vsce login noindent          # once
+npx vsce publish --packagePath noindent-extension-<version>.vsix   # or: npm run publish
+
+# 3. Open VSX (VSCodium, Cursor, Windsurf, Theia, ...)
+npx ovsx publish noindent-extension-<version>.vsix -p "$OVSX_TOKEN"
+#   one-time: create the Eclipse account + Publisher Agreement, then
+#   npx ovsx create-namespace noindent -p "$OVSX_TOKEN"
+
+# 4. npm CLI + MCP registry (noindent-cli)
 npm login
-npm run publish:npm     # builds npm-package/ (noindent-cli) and publishes it
+npm run publish:npm
+mcp-publisher publish            # after the npm package is live
+
+# 5. Git tag + GitHub release (manual)
+git tag v<version>
+git push origin v<version>
+gh release create v<version> noindent-extension-<version>.vsix --title "NoIndent Extension <version>"
 ```
 
-`NPM_TOKEN` powers `.github/workflows/npm-publish.yml`. After the npm package is live, optionally publish the MCP server to the official registry: install `mcp-publisher`, run `mcp-publisher login github`, then `mcp-publisher publish` from the repo root (it reads `server.json`). Enable GitHub Pages (source: **GitHub Actions**) to serve the `docs/` site and `docs/llms.txt`.
+- Bump the version first (package.json + package-lock; update `server.json` for the MCP registry) whenever anything changed.
+- `.github/workflows/ci.yml` runs tests and uploads the VSIX artifact on every push to `main` / PR.
+- `.github/workflows/pages.yml` deploys the docs site on docs changes.
+- In the Marketplace publisher page, use **Unpublish** — never **Remove**; deleted extension names are permanently reserved.
 
 ## License
 
